@@ -1,0 +1,47 @@
+package dev.jfgonzalez.openbike.model;
+
+import java.util.List;
+
+import jakarta.persistence.Entity;
+import jakarta.persistence.FetchType;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.JoinColumn;
+import jakarta.persistence.ManyToOne;
+import jakarta.persistence.OneToMany;
+import jakarta.persistence.Table;
+import lombok.EqualsAndHashCode;
+import lombok.Getter;
+import lombok.NoArgsConstructor;
+import lombok.Setter;
+import lombok.ToString;
+
+@NoArgsConstructor @Getter @Setter @ToString @EqualsAndHashCode(onlyExplicitlyIncluded = true)
+@Entity
+@Table(name = "etapa")
+public class Etapa {
+    @EqualsAndHashCode.Include
+    @Id 
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
+
+    @ToString.Exclude
+    @ManyToOne(fetch = FetchType.LAZY, optional = false)
+    @JoinColumn(name = "competicion_id", nullable = false)
+    private Competicion competicion;
+
+    @ToString.Exclude
+    @OneToMany(mappedBy = "etapa")
+    private List<Localizacion> localizaciones;
+
+    public void addLocalizacion(Localizacion l) {
+        localizaciones.add(l);
+        l.setEtapa(this);
+    }
+
+    public void removeLocalizacion(Localizacion l) {
+        localizaciones.remove(l);
+        l.setEtapa(null);
+    }
+}
