@@ -44,4 +44,18 @@ public class Etapa {
         localizaciones.remove(l);
         l.setEtapa(null);
     }
+
+    @ToString.Exclude
+    @OneToMany(mappedBy = "etapa")
+    private List<Clasificacion> clasificaciones;
+
+    public void addClasificacion(Clasificacion c) {
+        clasificaciones.add(c);
+        c.setEtapa(this);
+    }
+
+    public void removeClasificacion(Clasificacion c) {
+        clasificaciones.remove(c);
+        c.setEtapa(null);
+    }
 }
