@@ -9,7 +9,7 @@ import dev.jfgonzalez.openbike.service.ClasificacionService;
 import org.springframework.web.bind.annotation.GetMapping;
 
 @Controller 
-@RequestMapping("/clasificacion")
+@RequestMapping("/clasificaciones")
 public class ClasificacionController {
 
     private final ClasificacionService clasificacionService;
@@ -19,7 +19,7 @@ public class ClasificacionController {
     }
 
     @GetMapping
-    public String getList(Model model) {
+    public String getAll(Model model) {
         model.addAttribute("clasificaciones", clasificacionService.getAll());
         return "clasificacion/list";
     }

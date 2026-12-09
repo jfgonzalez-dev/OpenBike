@@ -23,6 +23,8 @@ public class Equipo {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
+    private String nombre;
+
     @ToString.Exclude
     @OneToMany(mappedBy = "equipo")
     private List<Corredor> corredores;

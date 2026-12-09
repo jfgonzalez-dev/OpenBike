@@ -9,7 +9,7 @@ import org.springframework.web.bind.annotation.RequestParam;
 @Controller
 @RequestMapping("/")
 public class MainController {
-    @GetMapping("path")
+    @GetMapping
     public String getIndex(@RequestParam String param) {
         return "index";
     }

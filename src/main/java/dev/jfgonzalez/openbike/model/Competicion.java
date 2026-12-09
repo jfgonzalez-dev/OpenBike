@@ -23,6 +23,8 @@ public class Competicion {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
+    private String nombre;
+
     @ToString.Exclude
     @OneToMany(mappedBy = "competicion")
     private List<Etapa> etapas;

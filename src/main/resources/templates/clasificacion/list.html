@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Competicion</title>
+    <title>Clasificaciones</title>
 </head>
 <body>
     <table>
@@ -12,6 +12,7 @@
                 <th>id</th>
                 <th>id etapa</th>
                 <th>id corredor</th>
+                <th>posicion</th>
             </tr>
         </thead>
         <tbody>
@@ -19,6 +20,7 @@
                 <td th:text="${c.id}"></td>
                 <td th:text="${c.etapa_id}"></td>
                 <td th:text="${c.corredor_id}"></td>
+                <td th:text="${c.posicion}"></td>
             </tr>            
         </tbody>
     </table>
