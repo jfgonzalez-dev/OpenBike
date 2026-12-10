@@ -18,8 +18,8 @@
         <tbody>
             <tr th:each="c : ${clasificaciones}">
                 <td th:text="${c.id}"></td>
-                <td th:text="${c.etapa_id}"></td>
-                <td th:text="${c.corredor_id}"></td>
+                <td th:text="${c.etapa.id}"></td>
+                <td th:text="${c.corredor.id}"></td>
                 <td th:text="${c.posicion}"></td>
             </tr>            
         </tbody>

@@ -18,7 +18,7 @@
             <tr th:each="c : ${corredores}">
                 <td th:text="${c.id}"></td>
                 <td th:text="${c.nombre}"></td>
-                <td th:text="${c.equipo_id}"></td>
+                <td th:text="${c.equipo.id}"></td>
             </tr>            
         </tbody>
     </table>

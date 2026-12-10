@@ -18,9 +18,9 @@
         <tbody>
             <tr th:each="s : ${seguimientos}">
                 <td th:text="${s.id}"></td>
-                <td th:text="${s.item_id}"></td>
+                <td th:text="${s.itemId}"></td>
                 <td th:text="${s.tipo}"></td>
-                <td th:text="${s.usuario_id}"></td>
+                <td th:text="${s.usuario.id}"></td>
             </tr>            
         </tbody>
     </table>
