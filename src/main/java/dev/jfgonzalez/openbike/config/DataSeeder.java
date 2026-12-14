@@ -23,6 +23,7 @@ import dev.jfgonzalez.openbike.model.Localizacion;
 import dev.jfgonzalez.openbike.model.Seguimiento;
 import dev.jfgonzalez.openbike.model.SeguimientoTipoEnum;
 import dev.jfgonzalez.openbike.model.Usuario;
+import dev.jfgonzalez.openbike.model.UsuarioRolEnum;
 import dev.jfgonzalez.openbike.repository.ClasificacionRepository;
 import dev.jfgonzalez.openbike.repository.CompeticionRepository;
 import dev.jfgonzalez.openbike.repository.CorredorRepository;
@@ -192,20 +193,31 @@ public class DataSeeder {
         }
 
         private List<Usuario> seedUsuarios(
-                Faker faker,
-                List<Competicion> competiciones,
-                List<Etapa> etapas,
-                List<Equipo> equipos,
-                List<Corredor> corredores,
-                ThreadLocalRandom random,
-                int count
+            Faker faker,
+            List<Competicion> competiciones,
+            List<Etapa> etapas,
+            List<Equipo> equipos,
+            List<Corredor> corredores,
+            ThreadLocalRandom random,
+            int count
         ) {
             List<Usuario> usuarios = new ArrayList<>(count);
             SeguimientoTipoEnum[] tipos = SeguimientoTipoEnum.values();
 
             for (int i = 0; i < count; i++) {
+                String nombre = faker.name().fullName();
+                String baseSlug = faker.credentials().username()
+                        .replaceAll("[^a-zA-Z0-9._-]", "")
+                        .toLowerCase(Locale.ROOT);
+                if (baseSlug.isBlank()) {
+                    baseSlug = "usuario";
+                }
+
                 Usuario usuario = new Usuario();
-                usuario.setNombre(faker.name().fullName());
+                usuario.setNombre(nombre);
+                usuario.setEmail(baseSlug + "." + i + "@openbike.local");
+                usuario.setRol(i == 0 ? UsuarioRolEnum.ADMIN : UsuarioRolEnum.USER);
+                usuario.setActivo(true);
                 usuarioRepository.save(usuario);
 
                 Set<SeguimientoKey> seen = new HashSet<>();

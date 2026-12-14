@@ -20,6 +20,18 @@ public class UsuarioService {
         return usuarioRepository.findAll();
     }
 
+    public long getUsuariosActivosCount() {
+        return usuarioRepository.countByActivoTrue();
+    }
+
+    public Usuario findById(Long id) {
+        return usuarioRepository.findById(id).orElse(null);
+    }
+
+    public Usuario save(Usuario usuario) {
+        return usuarioRepository.save(usuario);
+    }
+
     public boolean registrar(String nombre, String email) {
         String nombreLimpio = nombre == null ? "" : nombre.trim();
         String emailLimpio = email == null ? "" : email.trim();

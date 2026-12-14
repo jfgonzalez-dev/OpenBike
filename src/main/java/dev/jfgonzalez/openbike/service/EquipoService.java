@@ -19,4 +19,8 @@ public class EquipoService {
     public List<Equipo> getAll() {
         return equipoRepository.findAll();
     }
+
+    public long count() {
+        return equipoRepository.count();
+    }
 }

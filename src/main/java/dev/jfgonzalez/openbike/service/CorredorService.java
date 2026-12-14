@@ -19,4 +19,8 @@ public class CorredorService {
     public List<Corredor> getAll() {
         return corredorRepository.findAll();
     }
+
+    public long count() {
+        return corredorRepository.count();
+    }
 }
