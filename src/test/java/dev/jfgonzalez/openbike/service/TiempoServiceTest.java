@@ -40,7 +40,7 @@ class TiempoServiceTest {
         server.expect(requestTo(containsString("/data/2.5/forecast")))
                 .andRespond(withSuccess(PREVISION, MediaType.APPLICATION_JSON));
 
-        TiempoService service = new TiempoService(b.build(), "clave-falsa");
+        TiempoService service = TiempoService.forTest(b, "clave-falsa", "https://api.openweathermap.org");
         Tiempo t = service.getTiempoPorNombre("Oviedo").orElseThrow();
 
         assertEquals("Oviedo", t.ciudad());
@@ -69,13 +69,13 @@ class TiempoServiceTest {
         MockRestServiceServer server = MockRestServiceServer.bindTo(b).build();
         server.expect(requestTo(containsString("q=Zzzz"))).andRespond(withSuccess("[]", MediaType.APPLICATION_JSON));
 
-        TiempoService service = new TiempoService(b.build(), "clave-falsa");
+        TiempoService service = TiempoService.forTest(b, "clave-falsa", "https://api.openweathermap.org");
         assertTrue(service.getTiempoPorNombre("Zzzz").isEmpty());
     }
 
     @Test
     void sinApiKeyLanzaError() {
-        TiempoService service = new TiempoService(RestClient.create(), "");
+        TiempoService service = TiempoService.forTest(RestClient.builder(), "", "https://api.openweathermap.org");
         assertThrows(IllegalStateException.class, () -> service.getTiempoPorNombre("Oviedo"));
     }
 

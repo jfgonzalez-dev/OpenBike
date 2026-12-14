@@ -1,6 +1,5 @@
 package dev.jfgonzalez.openbike.service;
 
-import java.time.Instant;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.time.ZoneOffset;
@@ -28,22 +27,38 @@ import dev.jfgonzalez.openbike.dto.Tiempo;
 @Service
 public class TiempoService {
 
-    private static final String URL_BASE = "https://api.openweathermap.org";
+    private static final String URL_POR_DEFECTO = "https://api.openweathermap.org";
     private static final int TRAMOS = 24; // la prevision es cada 3 horas: 24 tramos = 3 dias
     private static final DateTimeFormatter FORMATO_HORA = DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm");
 
     private final RestClient client;
     private final String apiKey;
 
-    // Mismo estilo que el resto de servicios: constructor (inyeccion de dependencias)
-    public TiempoService(@Value("${OPENWEATHER_API_KEY:}") String apiKey) {
-        this(RestClient.builder().baseUrl(URL_BASE).build(), apiKey);
+    // Unico constructor: Spring lo usa automaticamente sin necesitar @Autowired
+    public TiempoService(
+            @Value("${OPENWEATHER_API_KEY:}") String apiKey,
+            @Value("${OPENWEATHER_API_URL:https://api.openweathermap.org}") String apiUrl) {
+        String baseUrl = (apiUrl == null || apiUrl.isBlank()) ? URL_POR_DEFECTO : apiUrl;
+        this.client = RestClient.builder().baseUrl(baseUrl).build();
+        this.apiKey = apiKey;
     }
 
-    // Este segundo constructor sirve para meter un cliente falso en los tests
-    TiempoService(RestClient client, String apiKey) {
-        this.client = client;
-        this.apiKey = apiKey;
+    // Factoria de prueba para tests con MockRestServiceServer sin anadir un segundo constructor
+    static TiempoService forTest(RestClient.Builder restClientBuilder, String apiKey, String apiUrl) {
+        String baseUrl = (apiUrl == null || apiUrl.isBlank()) ? URL_POR_DEFECTO : apiUrl;
+        TiempoService service = new TiempoService(apiKey, baseUrl);
+        service.setClientForTest(restClientBuilder.baseUrl(baseUrl).build());
+        return service;
+    }
+
+    private void setClientForTest(RestClient client) {
+        try {
+            var field = TiempoService.class.getDeclaredField("client");
+            field.setAccessible(true);
+            field.set(this, client);
+        } catch (ReflectiveOperationException e) {
+            throw new IllegalStateException("No se pudo inyectar RestClient de prueba", e);
+        }
     }
 
     /** Busca la ciudad por nombre y devuelve su tiempo. Vacio si no la encuentra. */
