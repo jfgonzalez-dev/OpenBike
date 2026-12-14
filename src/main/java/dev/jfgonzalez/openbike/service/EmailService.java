@@ -24,14 +24,15 @@ public class EmailService {
     private final String apiUrl;
 
     public EmailService(
-            @Value("${mailgun.api-key:}") String apiKey,
-            @Value("${mailgun.domain:}") String domain,
-            @Value("${mailgun.from:}") String from,
-            @Value("${mailgun.api-url:https://api.mailgun.net/v3}") String apiUrl) {
+            @Value("${MAILGUN_API_KEY:}") String apiKey,
+            @Value("${MAILGUN_DOMAIN:}") String domain,
+            @Value("${MAILGUN_FROM:postmaster}") String from,
+            @Value("${MAILGUN_API_URL:https://api.mailgun.net/v3}") String apiUrl
+    ) {
         this.apiKey = apiKey == null ? "" : apiKey.trim();
         this.domain = domain == null ? "" : domain.trim();
-        this.from = from == null ? "" : from.trim();
-        this.apiUrl = apiUrl == null ? "https://api.mailgun.net/v3" : apiUrl.trim();
+        this.from = from == null || from.isBlank() ? "postmaster" : from.trim();
+        this.apiUrl = apiUrl == null || apiUrl.isBlank() ? "https://api.mailgun.net/v3" : apiUrl.trim();
     }
 
     public void enviarEmail(String destinatario, String asunto, String texto) {
@@ -40,7 +41,7 @@ public class EmailService {
                     "Mailgun no está configurado. Define MAILGUN_API_KEY y MAILGUN_DOMAIN.");
         }
 
-        String remitente = from.isBlank() ? "OpenBike <postmaster@" + domain + ">" : from;
+        String remitente = "OpenBike <" + from + "@" + domain + ">";
         String form = "from=" + encode(remitente)
                 + "&to=" + encode(destinatario)
                 + "&subject=" + encode(asunto)
