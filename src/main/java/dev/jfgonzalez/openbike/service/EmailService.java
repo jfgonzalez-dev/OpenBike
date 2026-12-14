@@ -1,11 +1,15 @@
 package dev.jfgonzalez.openbike.service;
 
+import java.net.URI;
+import java.net.URLEncoder;
+import java.net.http.HttpClient;
+import java.net.http.HttpRequest;
+import java.net.http.HttpResponse;
+import java.nio.charset.StandardCharsets;
+import java.util.Base64;
+
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
-
-import kong.unirest.HttpResponse;
-import kong.unirest.JsonNode;
-import kong.unirest.Unirest;
 
 /**
  * Encapsula el envío de mensajes mediante la API HTTP de Mailgun.
@@ -37,19 +41,37 @@ public class EmailService {
         }
 
         String remitente = from.isBlank() ? "OpenBike <postmaster@" + domain + ">" : from;
+        String form = "from=" + encode(remitente)
+                + "&to=" + encode(destinatario)
+                + "&subject=" + encode(asunto)
+                + "&text=" + encode(texto);
+        String credentials = Base64.getEncoder().encodeToString(
+                ("api:" + apiKey).getBytes(StandardCharsets.UTF_8));
 
-        HttpResponse<JsonNode> response = Unirest
-                .post(apiUrl.replaceAll("/$", "") + "/" + domain + "/messages")
-                .basicAuth("api", apiKey)
-                .queryString("from", remitente)
-                .queryString("to", destinatario)
-                .queryString("subject", asunto)
-                .queryString("text", texto)
-                .asJson();
+        HttpRequest request = HttpRequest.newBuilder()
+                .uri(URI.create(apiUrl.replaceAll("/$", "") + "/" + domain + "/messages"))
+                .header("Authorization", "Basic " + credentials)
+                .header("Content-Type", "application/x-www-form-urlencoded")
+                .POST(HttpRequest.BodyPublishers.ofString(form, StandardCharsets.UTF_8))
+                .build();
 
-        if (response.getStatus() < 200 || response.getStatus() >= 300) {
-            throw new IllegalStateException(
-                    "Mailgun rechazó el envío (HTTP " + response.getStatus() + ").");
+        try {
+            HttpResponse<String> response = HttpClient.newHttpClient().send(
+                    request, HttpResponse.BodyHandlers.ofString());
+
+            if (response.statusCode() < 200 || response.statusCode() >= 300) {
+                throw new IllegalStateException(
+                        "Mailgun rechazó el envío (HTTP " + response.statusCode() + ").");
+            }
+        } catch (InterruptedException ex) {
+            Thread.currentThread().interrupt();
+            throw new IllegalStateException("No fue posible enviar el email mediante Mailgun.", ex);
+        } catch (java.io.IOException ex) {
+            throw new IllegalStateException("No fue posible enviar el email mediante Mailgun.", ex);
         }
+    }
+
+    private String encode(String value) {
+        return URLEncoder.encode(value == null ? "" : value, StandardCharsets.UTF_8);
     }
 }
