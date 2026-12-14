@@ -73,7 +73,7 @@ public class VerificationService {
         }
         p.intentos++;
 
-        if (p.codigo.equals(codigoIntroducido.trim())) {
+        if (condigoIntroducido != null && p.codigo.equals(codigoIntroducido.trim())) {
             pendientes.remove(clave);
             return Resultado.OK;
         }
