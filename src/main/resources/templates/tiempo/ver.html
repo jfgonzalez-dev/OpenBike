@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tiempo</title>
+</head>
+<body>
+    <h1>Tiempo</h1>
+
+    <form method="get" action="/tiempo">
+        <input type="text" name="ciudad" th:value="${ciudad}" placeholder="Ciudad">
+        <button type="submit">Buscar</button>
+    </form>
+
+    <p th:if="${error}" th:text="${error}"></p>
+    <p th:if="${tiempo == null and error == null}" th:text="'No he encontrado la ciudad ' + ${ciudad}"></p>
+
+    <div th:if="${tiempo != null}">
+        <h2 th:text="${tiempo.ciudad} + ' (' + ${tiempo.pais} + ')'"></h2>
+        <p>Ahora (<span th:text="${tiempo.hora}"></span>):</p>
+        <ul>
+            <li>Temperatura: <span th:text="${tiempo.temperatura}"></span> °C</li>
+            <li>Precipitación: <span th:text="${tiempo.precipitacion}"></span> mm</li>
+            <li>Viento: <span th:text="${tiempo.viento}"></span> km/h del <span th:text="${tiempo.direccionViento}"></span>
+                (rachas de <span th:text="${tiempo.rachas}"></span> km/h)</li>
+        </ul>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Día</th>
+                    <th>Mín (°C)</th>
+                    <th>Máx (°C)</th>
+                    <th>Lluvia (mm)</th>
+                    <th>Prob. lluvia (%)</th>
+                    <th>Viento máx (km/h)</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr th:each="d : ${tiempo.dias}">
+                    <td th:text="${d.fecha}"></td>
+                    <td th:text="${d.tempMin}"></td>
+                    <td th:text="${d.tempMax}"></td>
+                    <td th:text="${d.lluviaMm}"></td>
+                    <td th:text="${d.probLluvia}"></td>
+                    <td th:text="${d.vientoMax}"></td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <p><small>Datos del tiempo por <a href="https://openweathermap.org/">OpenWeather</a></small></p>
+</body>
+</html>

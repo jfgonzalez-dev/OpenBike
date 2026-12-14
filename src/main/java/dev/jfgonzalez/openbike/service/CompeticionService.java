@@ -19,4 +19,8 @@ public class CompeticionService {
     public List<Competicion> getAll() {
         return competicionRepository.findAll();
     }
+
+    public long count() {
+        return competicionRepository.count();
+    }
 }
