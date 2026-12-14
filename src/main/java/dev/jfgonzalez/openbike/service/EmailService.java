@@ -60,8 +60,14 @@ public class EmailService {
                     request, HttpResponse.BodyHandlers.ofString());
 
             if (response.statusCode() < 200 || response.statusCode() >= 300) {
+                String detalle = response.body() == null ? "" : response.body().trim();
+                if (detalle.length() > 300) {
+                    detalle = detalle.substring(0, 300);
+                }
+
                 throw new IllegalStateException(
-                        "Mailgun rechazó el envío (HTTP " + response.statusCode() + ").");
+                        "Mailgun rechazó el envío (HTTP " + response.statusCode() + ")"
+                                + (detalle.isEmpty() ? "." : ": " + detalle));
             }
         } catch (InterruptedException ex) {
             Thread.currentThread().interrupt();
