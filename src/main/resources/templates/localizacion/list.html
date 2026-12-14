@@ -18,7 +18,7 @@
             <tr th:each="l : ${localizaciones}">
                 <td th:text="${l.id}"></td>
                 <td th:text="${l.nombre}"></td>
-                <td th:text="${l.etapa_id}"></td>
+                <td th:text="${l.etapa.id}"></td>
             </tr>            
         </tbody>
     </table>

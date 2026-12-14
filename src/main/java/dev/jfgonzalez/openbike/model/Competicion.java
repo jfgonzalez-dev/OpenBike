@@ -1,7 +1,9 @@
 package dev.jfgonzalez.openbike.model;
 
+import java.util.ArrayList;
 import java.util.List;
 
+import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
@@ -23,11 +25,12 @@ public class Competicion {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
+    @Column(nullable = true)
     private String nombre;
 
     @ToString.Exclude
     @OneToMany(mappedBy = "competicion")
-    private List<Etapa> etapas;
+    private List<Etapa> etapas = new ArrayList<>();
 
     public void addEtapa(Etapa e) {
         etapas.add(e);
