@@ -1,27 +1,50 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="es">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Clasificaciones</title>
+    <style>
+        body { font-family: sans-serif; margin: 2rem; }
+        .exportar { display: flex; gap: 0.75rem; align-items: end; margin-bottom: 1.5rem; }
+        .exportar div { display: flex; flex-direction: column; gap: 0.35rem; }
+        select, button { padding: 0.55rem 0.75rem; }
+        table { border-collapse: collapse; }
+        th, td { border: 1px solid #ccc; padding: 0.45rem 0.75rem; text-align: left; }
+    </style>
 </head>
 <body>
+    <h1>Clasificaciones</h1>
+
+    <form class="exportar" action="/clasificaciones/exportar" method="get">
+        <div>
+            <label for="etapaId">Clasificación a exportar</label>
+            <select id="etapaId" name="etapaId">
+                <option value="">Clasificación global</option>
+                <option th:each="etapa : ${etapas}"
+                        th:value="${etapa.id}"
+                        th:text="${etapa.nombre}"></option>
+            </select>
+        </div>
+        <button type="submit">Exportar CSV</button>
+    </form>
+
     <table>
         <thead>
             <tr>
-                <th>id</th>
-                <th>id etapa</th>
-                <th>id corredor</th>
-                <th>posicion</th>
+                <th>ID</th>
+                <th>Etapa</th>
+                <th>Corredor</th>
+                <th>Posición</th>
             </tr>
         </thead>
         <tbody>
             <tr th:each="c : ${clasificaciones}">
                 <td th:text="${c.id}"></td>
-                <td th:text="${c.etapa.id}"></td>
-                <td th:text="${c.corredor.id}"></td>
+                <td th:text="${c.etapa != null ? c.etapa.nombre : ''}"></td>
+                <td th:text="${c.corredor != null ? c.corredor.nombre : ''}"></td>
                 <td th:text="${c.posicion}"></td>
-            </tr>            
+            </tr>
         </tbody>
     </table>
 </body>

@@ -1,4 +1,8 @@
 #### Spring Boot defaults ####
+.env
+.env.*
+!.env.example
+
 HELP.md
 target/
 .mvn/wrapper/maven-wrapper.jar
@@ -55,7 +59,7 @@ build/
 *.tar.gz
 *.rar
 
-# virtual machine crash logs, see http://www.java.com/en/download/help/error_hotspot.xml
+# virtual machine crash logs, see http://www.java.com/en/documentation/error_hotspot.xml
 hs_err_pid*
 replay_pid*
 
