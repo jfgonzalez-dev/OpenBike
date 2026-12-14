@@ -19,4 +19,8 @@ public class EtapaService {
     public List<Etapa> getAll() {
         return etapaRepository.findAll();
     }
+
+    public long count() {
+        return etapaRepository.count();
+    }
 }

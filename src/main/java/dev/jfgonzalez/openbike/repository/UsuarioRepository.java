@@ -9,4 +9,6 @@ public interface UsuarioRepository extends JpaRepository<Usuario,Long> {
     boolean existsByNombreIgnoreCase(String nombre);
 
     boolean existsByEmailIgnoreCase(String email);
+
+    long countByActivoTrue();
 }

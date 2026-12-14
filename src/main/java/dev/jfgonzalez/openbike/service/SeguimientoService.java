@@ -20,4 +20,7 @@ public class SeguimientoService {
         return seguimientoRepository.findAll();
     }
     
+    public long count() {
+        return seguimientoRepository.count();
+    }
 }
