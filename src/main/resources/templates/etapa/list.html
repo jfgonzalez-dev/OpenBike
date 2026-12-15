@@ -22,6 +22,7 @@
                         <th scope="col" style="width: 80px;">ID</th>
                         <th scope="col">Nombre</th>
                         <th scope="col">Competición</th>
+                        <th scope="col" class="text-end" style="width: 140px;">Acciones</th>
                     </tr>
                     </thead>
                     <tbody>
@@ -29,9 +30,14 @@
                         <td class="text-muted" th:text="${e.id}"></td>
                         <td class="fw-medium" th:text="${e.nombre}"></td>
                         <td th:text="${e.competicion != null ? (e.competicion.nombre + ' (#' + e.competicion.id + ')') : '—'}"></td>
+                        <td class="text-end">
+                            <a th:href="@{/etapas/{id}(id=${e.id})}" class="btn btn-sm btn-outline-primary">
+                                Ver mapa
+                            </a>
+                        </td>
                     </tr>
                     <tr th:if="${#lists.isEmpty(etapas)}">
-                        <td colspan="3" class="text-center text-muted py-4">No hay etapas registradas.</td>
+                        <td colspan="4" class="text-center text-muted py-4">No hay etapas registradas.</td>
                     </tr>
                     </tbody>
                 </table>

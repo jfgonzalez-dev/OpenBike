@@ -1,40 +1,53 @@
 <!DOCTYPE html>
-<html lang="es" xmlns:th="http://www.thymeleaf.org">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Recorrido de la etapa</title>
-  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"/>
-  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-  <style>#mapa { height: 600px; }</style>
-</head>
-<body>
-  <h1>Etapa <span th:text="${etapaId}"></span></h1>
-  <p id="aviso" style="display:none">Esta etapa todavía no tiene localizaciones con coordenadas.</p>
-  <div id="mapa"></div>
-  <p><a th:href="@{/etapas}">Volver a las etapas</a></p>
+<html xmlns:th="http://www.thymeleaf.org" lang="es">
+<head th:replace="~{fragments/layout :: head('Recorrido de la etapa')}"></head>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"/>
+<body class="bg-light">
+<nav th:replace="~{fragments/layout :: navbar('home')}"></nav>
 
-  <script th:inline="javascript">
+<main class="container pb-5">
+    <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+        <h1 class="h3 fw-bold mb-0">Etapa <span th:text="${etapaId}"></span></h1>
+        <a th:href="@{/etapas}" class="btn btn-outline-secondary btn-sm">Volver a las etapas</a>
+    </div>
+
+    <div id="aviso" class="alert alert-warning" style="display: none;">
+        Esta etapa todavía no tiene localizaciones con coordenadas.
+    </div>
+
+    <div class="card shadow-sm border-0">
+        <div class="card-body p-2">
+            <div id="mapa" style="height: 550px; width: 100%; border-radius: 0.375rem;"></div>
+        </div>
+    </div>
+</main>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<div th:replace="~{fragments/layout :: scripts}"></div>
+
+<script th:inline="javascript">
     const etapaId = /*[[${etapaId}]]*/ 0;
     const mapa = L.map('mapa').setView([40.4, -3.7], 5);
     L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
-      attribution: '&copy; OpenStreetMap'
+        attribution: '&copy; OpenStreetMap'
     }).addTo(mapa);
 
+    setTimeout(() => mapa.invalidateSize(), 100);
+
     fetch(`/api/etapas/${etapaId}/localizaciones`)
-      .then(r => r.json())
-      .then(todos => {
-        const puntos = todos.filter(p => p.latitud != null && p.longitud != null);
-        if (puntos.length === 0) {
-          document.getElementById('aviso').style.display = 'block';
-          return;
-        }
-        puntos.forEach(p =>
-          L.marker([p.latitud, p.longitud]).addTo(mapa)
-            .bindPopup(`${p.orden ?? ''} ${p.nombre}`));
-        const linea = L.polyline(puntos.map(p => [p.latitud, p.longitud]), { color: 'red' }).addTo(mapa);
-        mapa.fitBounds(linea.getBounds());
-      });
-  </script>
+        .then(r => r.json())
+        .then(todos => {
+            const puntos = todos.filter(p => p.latitud != null && p.longitud != null);
+            if (puntos.length === 0) {
+                document.getElementById('aviso').style.display = 'block';
+                return;
+            }
+            puntos.forEach(p =>
+                L.marker([p.latitud, p.longitud]).addTo(mapa)
+                    .bindPopup(`${p.orden ?? ''} ${p.nombre}`));
+            const linea = L.polyline(puntos.map(p => [p.latitud, p.longitud]), { color: 'red' }).addTo(mapa);
+            mapa.fitBounds(linea.getBounds(), { padding: [24, 24] });
+        });
+</script>
 </body>
 </html>
