@@ -145,3 +145,6 @@ El script de seed (`src/main/resources/sql/seed.sql`) genera usuarios de prueba 
 
 ### Panel de administración (/admin):
 ![Panel de administración](docs/screenshots/13-panel-admin.png)
+
+### Inicio de Sesión (/login):
+![Inicio de Sesión](docs/screenshots/14-inicio-sesion.png)
