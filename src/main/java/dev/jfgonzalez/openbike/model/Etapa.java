@@ -1,5 +1,6 @@
 package dev.jfgonzalez.openbike.model;
 
+import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -30,6 +31,10 @@ public class Etapa {
 
     @Column(nullable = false)
     private String nombre;
+
+    // Dia en el que se corre la etapa (puede ser null en etapas antiguas)
+    @Column(nullable = true)
+    private LocalDate fecha;
 
     @ToString.Exclude
     @ManyToOne(fetch = FetchType.LAZY, optional = false)
