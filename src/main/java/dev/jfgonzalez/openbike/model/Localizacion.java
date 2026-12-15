@@ -27,6 +27,10 @@ public class Localizacion {
     @Column(nullable = false)
     private String nombre;
 
+    private Double latitud;
+    private Double longitud;
+    private Integer orden;
+
     @ToString.Exclude
     @ManyToOne(fetch = FetchType.LAZY, optional = false)
     @JoinColumn(name = "etapa_id", nullable = false)
