@@ -1,55 +1,99 @@
 <!DOCTYPE html>
-<html lang="es" xmlns:th="http://www.thymeleaf.org">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Tiempo</title>
-</head>
-<body>
-    <h1>Tiempo</h1>
+<html xmlns:th="http://www.thymeleaf.org" lang="es">
+<head th:replace="~{fragments/layout :: head('Tiempo')}"></head>
+<body class="bg-light">
+<nav th:replace="~{fragments/layout :: navbar('tiempo')}"></nav>
 
-    <form method="get" action="/tiempo">
-        <input type="text" name="ciudad" th:value="${ciudad}" placeholder="Ciudad">
-        <button type="submit">Buscar</button>
-    </form>
-
-    <p th:if="${error}" th:text="${error}"></p>
-    <p th:if="${tiempo == null and error == null}" th:text="'No he encontrado la ciudad ' + ${ciudad}"></p>
-
-    <div th:if="${tiempo != null}">
-        <h2 th:text="${tiempo.ciudad} + ' (' + ${tiempo.pais} + ')'"></h2>
-        <p>Ahora (<span th:text="${tiempo.hora}"></span>):</p>
-        <ul>
-            <li>Temperatura: <span th:text="${tiempo.temperatura}"></span> °C</li>
-            <li>Precipitación: <span th:text="${tiempo.precipitacion}"></span> mm</li>
-            <li>Viento: <span th:text="${tiempo.viento}"></span> km/h del <span th:text="${tiempo.direccionViento}"></span>
-                (rachas de <span th:text="${tiempo.rachas}"></span> km/h)</li>
-        </ul>
-
-        <table>
-            <thead>
-                <tr>
-                    <th>Día</th>
-                    <th>Mín (°C)</th>
-                    <th>Máx (°C)</th>
-                    <th>Lluvia (mm)</th>
-                    <th>Prob. lluvia (%)</th>
-                    <th>Viento máx (km/h)</th>
-                </tr>
-            </thead>
-            <tbody>
-                <tr th:each="d : ${tiempo.dias}">
-                    <td th:text="${d.fecha}"></td>
-                    <td th:text="${d.tempMin}"></td>
-                    <td th:text="${d.tempMax}"></td>
-                    <td th:text="${d.lluviaMm}"></td>
-                    <td th:text="${d.probLluvia}"></td>
-                    <td th:text="${d.vientoMax}"></td>
-                </tr>
-            </tbody>
-        </table>
+<main class="container pb-5">
+    <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+        <h1 class="h3 fw-bold mb-0">Previsión meteorológica</h1>
+        <a href="/" class="btn btn-outline-secondary btn-sm">Volver al inicio</a>
     </div>
 
-    <p><small>Datos del tiempo por <a href="https://openweathermap.org/">OpenWeather</a></small></p>
+    <div class="card shadow-sm border-0 mb-4">
+        <div class="card-body">
+            <form method="get" action="/tiempo" class="row g-2">
+                <div class="col-sm-9 col-md-6">
+                    <input type="text" name="ciudad" class="form-control" th:value="${ciudad}" placeholder="Introduce una ciudad (ej. Cádiz)">
+                </div>
+                <div class="col-auto">
+                    <button type="submit" class="btn btn-primary">Buscar</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div th:if="${error}" class="alert alert-danger" th:text="${error}"></div>
+    <div th:if="${tiempo == null and error == null}" class="alert alert-warning"
+         th:text="'No he encontrado la ciudad ' + ${ciudad}"></div>
+
+    <div th:if="${tiempo != null}">
+        <div class="card shadow-sm border-0 mb-4">
+            <div class="card-body">
+                <h2 class="h4 fw-bold mb-1" th:text="${tiempo.ciudad} + ' (' + ${tiempo.pais} + ')'"></h2>
+                <p class="text-muted small mb-3">Actualizado a las <span th:text="${tiempo.hora}"></span></p>
+                <div class="row g-3">
+                    <div class="col-sm-4">
+                        <div class="p-3 bg-light rounded">
+                            <div class="small text-muted">Temperatura</div>
+                            <div class="fs-5 fw-bold"><span th:text="${tiempo.temperatura}"></span> °C</div>
+                        </div>
+                    </div>
+                    <div class="col-sm-4">
+                        <div class="p-3 bg-light rounded">
+                            <div class="small text-muted">Precipitación</div>
+                            <div class="fs-5 fw-bold"><span th:text="${tiempo.precipitacion}"></span> mm</div>
+                        </div>
+                    </div>
+                    <div class="col-sm-4">
+                        <div class="p-3 bg-light rounded">
+                            <div class="small text-muted">Viento</div>
+                            <div class="fs-6 fw-bold">
+                                <span th:text="${tiempo.viento}"></span> km/h (<span th:text="${tiempo.direccionViento}"></span>)
+                            </div>
+                            <div class="small text-muted">Rachas: <span th:text="${tiempo.rachas}"></span> km/h</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="card shadow-sm border-0">
+            <div class="card-header bg-white fw-bold">Previsión por días</div>
+            <div class="card-body p-0">
+                <div class="table-responsive">
+                    <table class="table table-hover table-striped align-middle mb-0">
+                        <thead class="table-light">
+                        <tr>
+                            <th scope="col">Día</th>
+                            <th scope="col">Mín (°C)</th>
+                            <th scope="col">Máx (°C)</th>
+                            <th scope="col">Lluvia (mm)</th>
+                            <th scope="col">Prob. lluvia (%)</th>
+                            <th scope="col">Viento máx (km/h)</th>
+                        </tr>
+                        </thead>
+                        <tbody>
+                        <tr th:each="d : ${tiempo.dias}">
+                            <td th:text="${d.fecha}"></td>
+                            <td th:text="${d.tempMin}"></td>
+                            <td th:text="${d.tempMax}"></td>
+                            <td th:text="${d.lluviaMm}"></td>
+                            <td th:text="${d.probLluvia}"></td>
+                            <td th:text="${d.vientoMax}"></td>
+                        </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <p class="mt-3 mb-0">
+        <small class="text-muted">Datos del tiempo por <a href="https://openweathermap.org/" target="_blank" rel="noopener">OpenWeather</a></small>
+    </p>
+</main>
+
+<div th:replace="~{fragments/layout :: scripts}"></div>
 </body>
 </html>
