@@ -1,10 +1,14 @@
 package dev.jfgonzalez.openbike.service;
 
 import java.util.List;
+import java.util.Locale;
+import java.util.Optional;
 
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import dev.jfgonzalez.openbike.model.Usuario;
+import dev.jfgonzalez.openbike.model.UsuarioRolEnum;
 import dev.jfgonzalez.openbike.repository.UsuarioRepository;
 
 @Service
@@ -32,6 +36,37 @@ public class UsuarioService {
         return usuarioRepository.save(usuario);
     }
 
+    @Transactional
+    public Usuario findOrCreateOAuthUser(String nombre, String email, boolean administrador) {
+        String nombreLimpio = nombre == null ? "" : nombre.trim();
+        String emailLimpio = email == null ? "" : email.trim().toLowerCase(Locale.ROOT);
+        if (nombreLimpio.isBlank() || emailLimpio.isBlank()) {
+            throw new IllegalArgumentException("El proveedor no devolvió nombre y correo válidos.");
+        }
+
+        Optional<Usuario> existente = usuarioRepository.findByEmailIgnoreCase(emailLimpio);
+        Usuario usuario = existente.orElseGet(() -> {
+            Usuario nuevo = new Usuario();
+            nuevo.setNombre(nombreLimpio);
+            nuevo.setEmail(emailLimpio);
+            nuevo.setRol(UsuarioRolEnum.USER);
+            nuevo.setActivo(true);
+            return nuevo;
+        });
+
+        if (!usuario.isActivo()) {
+            throw new IllegalStateException("La cuenta está desactivada. Contacta con un administrador.");
+        }
+        if (existente.isEmpty() || administrador) {
+            usuario.setNombre(nombreLimpio);
+            if (administrador) {
+                usuario.setRol(UsuarioRolEnum.ADMIN);
+            }
+            usuario = usuarioRepository.save(usuario);
+        }
+        return usuario;
+    }
+
     public boolean registrar(String nombre, String email) {
         String nombreLimpio = nombre == null ? "" : nombre.trim();
         String emailLimpio = email == null ? "" : email.trim();
@@ -47,6 +82,7 @@ public class UsuarioService {
         Usuario usuario = new Usuario();
         usuario.setNombre(nombreLimpio);
         usuario.setEmail(emailLimpio);
+        usuario.setRol(UsuarioRolEnum.USER);
         usuarioRepository.save(usuario);
         return true;
     }

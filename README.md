@@ -19,6 +19,7 @@ El objetivo de la aplicación es centralizar en una interfaz web ágil tanto la 
   * Búsqueda por ciudad (`/tiempo`) con datos meteorológicos actuales y previsión por días.
 * **Registro y verificación por correo:**
   * Flujo de registro y verificación de correo electrónico (`/verificacion`).
+* **Inicio de sesión OAuth2:** acceso con Google o GitHub; las cuentas se vinculan por correo electrónico y las nuevas cuentas reciben el rol `USER`.
 * **Panel de administración (`/admin`):**
   * Indicadores y estadísticas generales del sistema (usuarios, usuarios activos, competiciones, etapas, equipos y corredores).
   * Gestión de usuarios: activar/desactivar cuentas y alternar roles (`ADMIN` / `USER`).
@@ -67,7 +68,22 @@ MAILGUN_DOMAIN=tu_dominio_mailgun
 
 # OpenWeather
 OPENWEATHER_API_KEY=tu_openweather_api_key
+
+# OAuth2 Google (credenciales OAuth Client ID de tipo aplicación web)
+GOOGLE_CLIENT_ID=tu_google_client_id
+GOOGLE_CLIENT_SECRET=tu_google_client_secret
+
+# OAuth2 GitHub (OAuth App)
+GITHUB_CLIENT_ID=tu_github_client_id
+GITHUB_CLIENT_SECRET=tu_github_client_secret
+
+# Lista opcional, separada por comas, de correos autorizados como ADMIN
+OAUTH_ADMIN_EMAILS=admin@ejemplo.com
 ```
+
+Configura en Google y GitHub la URL de callback `http://localhost:8080/login/oauth2/code/google` y `http://localhost:8080/login/oauth2/code/github`, respectivamente. Para producción, registra las URLs HTTPS del dominio desplegado en ambos proveedores. GitHub debe solicitar el alcance `read:user,user:email` para poder recuperar el correo principal verificado cuando el usuario lo mantiene privado.
+
+Los endpoints de inicio son `/oauth2/authorization/google` y `/oauth2/authorization/github`; la pantalla de acceso está en `/login`. Si las credenciales de un proveedor no están configuradas, la aplicación puede arrancar igualmente y no mostrará su botón de acceso. El área `/admin/**` requiere una sesión con rol `ADMIN`. Para conceder ese rol en el primer acceso OAuth, añade el correo a `OAUTH_ADMIN_EMAILS`; las cuentas ya existentes conservan el rol almacenado.
 
 ### 4. Ejecutar la aplicación
 Con variables de entorno cargadas vía `spring-dotenv`:
