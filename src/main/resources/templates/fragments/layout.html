@@ -27,6 +27,11 @@
                 </li>
             </ul>
             <div class="d-flex gap-2">
+                <a th:if="${authenticatedUser == null}" class="btn btn-outline-light btn-sm" href="/login">Iniciar sesión</a>
+                <span th:if="${authenticatedUser != null}" class="navbar-text text-light small" th:text="${authenticatedUser}"></span>
+                <form th:if="${authenticatedUser != null}" th:action="@{/logout}" method="post" class="d-inline">
+                    <button class="btn btn-outline-light btn-sm" type="submit">Cerrar sesión</button>
+                </form>
                 <a class="btn btn-outline-light btn-sm" href="/verificacion">Registro / Verificación</a>
             </div>
         </div>

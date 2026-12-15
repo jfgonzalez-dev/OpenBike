@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Iniciar sesión')}"></head>
+<body class="bg-light">
+<main class="container min-vh-100 d-flex align-items-center justify-content-center py-5">
+    <section class="card border-0 shadow-sm" style="width: min(100%, 440px);">
+        <div class="card-body p-4 p-md-5">
+            <a class="text-decoration-none text-muted small" href="/">← Volver a OpenBike</a>
+            <h1 class="h3 fw-bold mt-4">Iniciar sesión</h1>
+            <p class="text-muted mb-4">Accede de forma segura con tu cuenta de Google o GitHub.</p>
+
+            <div th:if="${param.error}" class="alert alert-danger" role="alert">
+                No se pudo iniciar sesión. Comprueba que tu cuenta tenga un correo verificado y vuelve a intentarlo.
+            </div>
+
+            <div class="d-grid gap-3">
+                <a th:if="${googleConfigured}" class="btn btn-outline-dark btn-lg" th:href="@{/oauth2/authorization/google}">
+                    Continuar con Google
+                </a>
+                <a th:if="${githubConfigured}" class="btn btn-dark btn-lg" th:href="@{/oauth2/authorization/github}">
+                    Continuar con GitHub
+                </a>
+            </div>
+
+            <div th:if="${!googleConfigured and !githubConfigured}" class="alert alert-warning mt-3 mb-0" role="status">
+                El inicio de sesión social aún no está configurado. Añade las credenciales OAuth al archivo `.env`.
+            </div>
+
+            <p class="small text-muted mt-4 mb-0">
+                Al continuar se creará una cuenta OpenBike si todavía no existe una asociada a tu correo.
+            </p>
+        </div>
+    </section>
+</main>
+</body>
+</html>
