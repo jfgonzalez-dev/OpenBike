@@ -5,5 +5,10 @@ public enum AccionEnum {
     DEACTIVATE_USER,
     ACTIVATE_USER,
     PROMOTE_USER,
-    DEMOTE_USER
+    DEMOTE_USER,
+    LOGIN,
+    CREATE_FOLLOW,
+    EXPORT_CSV,
+    CHANGE_ROLE,
+    LOGOUT
 }
