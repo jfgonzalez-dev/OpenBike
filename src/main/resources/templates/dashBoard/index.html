@@ -18,10 +18,7 @@
 <body>
     <h1>Dashboard</h1>
 
-    <form th:action="@{/buscar}" method="get">
-        <input type="search" name="q" placeholder="Buscar corredores, equipos, etapas o competiciones">
-        <button type="submit">Buscar</button>
-    </form>
+    
 
     <div class="tarjetas">
         <div class="tarjeta"><div class="numero" th:text="${totalCompeticiones}">0</div>Competiciones</div>
