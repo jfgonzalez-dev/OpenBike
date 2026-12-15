@@ -16,6 +16,7 @@ import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
 import dev.jfgonzalez.openbike.model.AccionEnum;
 import dev.jfgonzalez.openbike.model.Usuario;
+import dev.jfgonzalez.openbike.model.UsuarioRolEnum;
 import dev.jfgonzalez.openbike.service.CompeticionService;
 import dev.jfgonzalez.openbike.service.UsuarioService;
 import jakarta.servlet.http.HttpSession;
@@ -115,5 +116,37 @@ public class ControlPanelController {
             }
         }
         return fallback;
+    }
+
+    @PostMapping("/usuarios/{id}/toggle-rol")
+    public String toggleRol(
+        @PathVariable Long id,
+        @RequestParam(name = "actorId", required = false) Long actorId,
+        HttpSession session,
+        RedirectAttributes redirectAttributes
+    ) {
+        Usuario target = usuarioService.findById(id);
+
+        if (target != null) {
+            UsuarioRolEnum currentRole = target.getRol() != null ? target.getRol() : UsuarioRolEnum.USER;
+            boolean promoting = currentRole != UsuarioRolEnum.ADMIN;
+            UsuarioRolEnum nextRole = promoting ? UsuarioRolEnum.ADMIN : UsuarioRolEnum.USER;
+
+            target.setRol(nextRole);
+            usuarioService.save(target);
+
+            Usuario actor = resolveActor(actorId, session, target);
+            AccionEnum accion = promoting ? AccionEnum.PROMOTE_USER : AccionEnum.DEMOTE_USER;
+            String detalles = "Cuenta con ID #" + target.getId() + " perteneciente a " + target.getNombre()
+                    + (promoting ? " promovida a ADMIN." : " rebajada a USER.");
+
+            auditLogService.log(actor, accion, detalles);
+            redirectAttributes.addFlashAttribute(
+                "mensaje",
+                promoting ? "Usuario promovido a ADMIN." : "Usuario cambiado a USER."
+            );
+        }
+
+        return "redirect:/admin";
     }
 }
