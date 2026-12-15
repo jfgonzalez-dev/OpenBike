@@ -8,6 +8,6 @@ import dev.jfgonzalez.openbike.model.Corredor;
 
 public interface CorredorRepository extends JpaRepository<Corredor,Long> {
 
-    List<Corredor> findByNombreContainingIgnoreCase(String nombre);
+
 
 }

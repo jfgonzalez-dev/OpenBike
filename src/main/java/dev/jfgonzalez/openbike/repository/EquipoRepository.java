@@ -8,6 +8,6 @@ import dev.jfgonzalez.openbike.model.Equipo;
 
 public interface EquipoRepository extends JpaRepository<Equipo,Long> {
 
-    List<Equipo> findByNombreContainingIgnoreCase(String nombre);
+
 
 }

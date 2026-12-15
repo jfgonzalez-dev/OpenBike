@@ -8,7 +8,7 @@ import dev.jfgonzalez.openbike.model.Etapa;
 
 public interface EtapaRepository extends JpaRepository<Etapa,Long> {
 
-    List<Etapa> findByNombreContainingIgnoreCase(String nombre);
+
 
     List<Etapa> findTop5ByOrderByIdDesc();
 

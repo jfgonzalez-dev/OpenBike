@@ -8,6 +8,6 @@ import dev.jfgonzalez.openbike.model.Competicion;
 
 public interface CompeticionRepository extends JpaRepository<Competicion,Long> {
 
-    List<Competicion> findByNombreContainingIgnoreCase(String nombre);
+    
 
 }
