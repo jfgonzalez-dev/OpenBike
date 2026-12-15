@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard</title>
+    <style>
+        body { font-family: system-ui, sans-serif; max-width: 960px; margin: 2rem auto; padding: 0 1rem; }
+        .tarjetas { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 1rem; margin: 1.5rem 0; }
+        .tarjeta { border: 1px solid #ccc; border-radius: 8px; padding: 1rem; text-align: center; }
+        .tarjeta .numero { font-size: 2rem; font-weight: bold; }
+        table { border-collapse: collapse; width: 100%; }
+        th, td { border-bottom: 1px solid #ddd; padding: .5rem; text-align: left; }
+        form { display: flex; gap: .5rem; }
+        input[type=search] { flex: 1; padding: .5rem; }
+    </style>
+</head>
+<body>
+    <h1>Dashboard</h1>
+
+    <form th:action="@{/buscar}" method="get">
+        <input type="search" name="q" placeholder="Buscar corredores, equipos, etapas o competiciones">
+        <button type="submit">Buscar</button>
+    </form>
+
+    <div class="tarjetas">
+        <div class="tarjeta"><div class="numero" th:text="${totalCompeticiones}">0</div>Competiciones</div>
+        <div class="tarjeta"><div class="numero" th:text="${totalEtapas}">0</div>Etapas</div>
+        <div class="tarjeta"><div class="numero" th:text="${totalCorredores}">0</div>Corredores</div>
+        <div class="tarjeta"><div class="numero" th:text="${totalEquipos}">0</div>Equipos</div>
+    </div>
+
+    <h2>Últimas etapas</h2>
+    <p th:if="${ultimasEtapas.isEmpty()}">Todavía no hay etapas.</p>
+    <table th:unless="${ultimasEtapas.isEmpty()}">
+        <thead>
+            <tr><th>Etapa</th><th>Competición</th><th>Mapa</th></tr>
+        </thead>
+        <tbody>
+            <tr th:each="e : ${ultimasEtapas}">
+                <td th:text="${e.nombre()}"></td>
+                <td th:text="${e.competicion()}"></td>
+                <td><a th:href="@{/etapas/{id}(id=${e.id()})}">Ver mapa</a></td>
+            </tr>
+        </tbody>
+    </table>
+</body>
+</html>

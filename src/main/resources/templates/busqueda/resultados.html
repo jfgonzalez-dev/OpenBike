@@ -1,0 +1,322 @@
+
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Resultados de búsqueda | OpenBike</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: system-ui, sans-serif;
+            background: #f4f7fb;
+            color: #1e293b;
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 2rem 1rem;
+        }
+
+        header {
+            margin-bottom: 2rem;
+        }
+
+        header h1 {
+            font-size: 2rem;
+            margin-bottom: .4rem;
+            color: #172554;
+        }
+
+        header p {
+            color: #64748b;
+            margin: 0;
+        }
+
+        .buscador {
+            display: flex;
+            gap: .7rem;
+            margin: 1.5rem 0;
+        }
+
+        .buscador input {
+            flex: 1;
+            min-width: 0;
+            padding: .85rem 1rem;
+            border: 1px solid #cbd5e1;
+            border-radius: 10px;
+            font-size: 1rem;
+            outline: none;
+            background: white;
+        }
+
+        .buscador input:focus {
+            border-color: #2563eb;
+            box-shadow: 0 0 0 3px #dbeafe;
+        }
+
+        button {
+            background: #2563eb;
+            color: white;
+            border: none;
+            border-radius: 10px;
+            padding: .85rem 1.3rem;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #1d4ed8;
+        }
+
+        .resumen {
+            background: white;
+            border: 1px solid #e2e8f0;
+            border-radius: 12px;
+            padding: 1.2rem;
+            margin-bottom: 2rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1rem;
+            box-shadow: 0 2px 8px rgba(15, 23, 42, .04);
+        }
+
+        .resumen p {
+            margin: 0;
+            color: #64748b;
+        }
+
+        .resumen strong {
+            color: #2563eb;
+            font-size: 1.5rem;
+        }
+
+        .secciones {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 1.2rem;
+        }
+
+        .seccion {
+            background: white;
+            border: 1px solid #e2e8f0;
+            border-radius: 14px;
+            padding: 1.3rem;
+            box-shadow: 0 3px 12px rgba(15, 23, 42, .04);
+        }
+
+        .seccion h2 {
+            font-size: 1.1rem;
+            color: #172554;
+            margin: 0 0 1rem;
+            padding-bottom: .8rem;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        .cantidad {
+            display: inline-block;
+            background: #dbeafe;
+            color: #1d4ed8;
+            font-size: .8rem;
+            padding: .2rem .6rem;
+            border-radius: 20px;
+            margin-left: .4rem;
+        }
+
+        .resultado {
+            border: 1px solid #e2e8f0;
+            border-radius: 9px;
+            padding: .9rem;
+            margin-bottom: .7rem;
+            background: #f8fafc;
+        }
+
+        .resultado:last-child {
+            margin-bottom: 0;
+        }
+
+        .resultado strong {
+            display: block;
+            color: #1e293b;
+            margin-bottom: .25rem;
+        }
+
+        .resultado small {
+            color: #64748b;
+        }
+
+        .vacio {
+            color: #94a3b8;
+            font-size: .9rem;
+            padding: .5rem 0;
+        }
+
+        .volver {
+            display: inline-block;
+            margin-top: 2rem;
+            text-decoration: none;
+            color: #2563eb;
+            font-weight: 600;
+        }
+
+        .volver:hover {
+            color: #1d4ed8;
+            text-decoration: underline;
+        }
+
+        @media (max-width: 650px) {
+            .secciones {
+                grid-template-columns: 1fr;
+            }
+
+            .buscador {
+                flex-direction: column;
+            }
+
+            .buscador button {
+                width: 100%;
+            }
+
+            header h1 {
+                font-size: 1.6rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <h1>Resultados de búsqueda</h1>
+        <p>Encuentra competiciones, etapas, corredores y equipos de OpenBike.</p>
+    </header>
+
+    <form class="buscador" th:action="@{/buscar}" method="get">
+        <input
+            type="search"
+            name="q"
+            th:value="${q}"
+            placeholder="Buscar en OpenBike..."
+            aria-label="Buscar en OpenBike">
+
+        <button type="submit">Buscar</button>
+    </form>
+
+    <div class="resumen">
+        <p>Resultados encontrados para:
+            <strong th:text="${q}"></strong>
+        </p>
+
+        <strong th:text="${resultado.total()}">0</strong>
+    </div>
+
+    <main class="secciones">
+
+        <!-- COMPETICIONES -->
+        <section class="seccion">
+            <h2>
+                Competiciones
+                <span class="cantidad"
+                      th:text="${#lists.size(resultado.competiciones)}">0</span>
+            </h2>
+
+            <p class="vacio"
+               th:if="${#lists.isEmpty(resultado.competiciones)}">
+                No se encontraron competiciones.
+            </p>
+
+            <div class="resultado"
+                 th:each="competicion : ${resultado.competiciones}">
+                <strong th:text="${competicion.nombre}"></strong>
+                <small>
+                    ID: <span th:text="${competicion.id}"></span>
+                </small>
+            </div>
+        </section>
+
+        <!-- ETAPAS -->
+        <section class="seccion">
+            <h2>
+                Etapas
+                <span class="cantidad"
+                      th:text="${#lists.size(resultado.etapas)}">0</span>
+            </h2>
+
+            <p class="vacio"
+               th:if="${#lists.isEmpty(resultado.etapas)}">
+                No se encontraron etapas.
+            </p>
+
+            <div class="resultado"
+                 th:each="etapa : ${resultado.etapas}">
+                <strong th:text="${etapa.nombre}"></strong>
+                <small>
+                    Competición:
+                    <span th:text="${etapa.competicion}"></span>
+                    <br>
+                    ID: <span th:text="${etapa.id}"></span>
+                </small>
+            </div>
+        </section>
+
+        <!-- CORREDORES -->
+        <section class="seccion">
+            <h2>
+                Corredores
+                <span class="cantidad"
+                      th:text="${#lists.size(resultado.corredores)}">0</span>
+            </h2>
+
+            <p class="vacio"
+               th:if="${#lists.isEmpty(resultado.corredores)}">
+                No se encontraron corredores.
+            </p>
+
+            <div class="resultado"
+                 th:each="corredor : ${resultado.corredores}">
+                <strong th:text="${corredor.nombre}"></strong>
+                <small>
+                    Equipo:
+                    <span th:text="${corredor.equipo}"></span>
+                    <br>
+                    ID: <span th:text="${corredor.id}"></span>
+                </small>
+            </div>
+        </section>
+
+        <!-- EQUIPOS -->
+        <section class="seccion">
+            <h2>
+                Equipos
+                <span class="cantidad"
+                      th:text="${#lists.size(resultado.equipos)}">0</span>
+            </h2>
+
+            <p class="vacio"
+               th:if="${#lists.isEmpty(resultado.equipos)}">
+                No se encontraron equipos.
+            </p>
+
+            <div class="resultado"
+                 th:each="equipo : ${resultado.equipos}">
+                <strong th:text="${equipo.nombre}"></strong>
+                <small>
+                    ID: <span th:text="${equipo.id}"></span>
+                </small>
+            </div>
+        </section>
+
+    </main>
+
+    <a class="volver" th:href="@{/}">
+        ← Volver al inicio
+    </a>
+
+</body>
+</html>
+
