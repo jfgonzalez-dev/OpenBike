@@ -36,6 +36,10 @@ public class UsuarioService {
         return usuarioRepository.save(usuario);
     }
 
+    public Usuario findByEmail(String email) {
+        return usuarioRepository.findByEmailIgnoreCase(email).orElse(null);
+    }
+
     @Transactional
     public Usuario findOrCreateOAuthUser(String nombre, String email, boolean administrador) {
         String nombreLimpio = nombre == null ? "" : nombre.trim();

@@ -1,5 +1,7 @@
 package dev.jfgonzalez.openbike.controller;
 
+import org.springframework.beans.factory.annotation.Value;
+import org.springframework.security.core.Authentication;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -18,17 +20,32 @@ public class VerificacionController {
 
     private final VerificationService verificationService;
     private final UsuarioService usuarioService;
+    private final boolean googleConfigured;
+    private final boolean githubConfigured;
 
-    public VerificacionController(VerificationService verificationService,
-                                  UsuarioService usuarioService) {
+    public VerificacionController(
+            VerificationService verificationService,
+            UsuarioService usuarioService,
+            @Value("${GOOGLE_CLIENT_ID:}") String googleClientId,
+            @Value("${GOOGLE_CLIENT_SECRET:}") String googleClientSecret,
+            @Value("${GITHUB_CLIENT_ID:}") String githubClientId,
+            @Value("${GITHUB_CLIENT_SECRET:}") String githubClientSecret) {
         this.verificationService = verificationService;
         this.usuarioService = usuarioService;
+        this.googleConfigured = isConfigured(googleClientId, googleClientSecret);
+        this.githubConfigured = isConfigured(githubClientId, githubClientSecret);
     }
 
     @GetMapping
-    public String mostrar(Model model, HttpSession session) {
+    public String mostrar(Authentication authentication, Model model, HttpSession session) {
+        if (authentication != null && authentication.isAuthenticated()
+                && !"anonymousUser".equals(authentication.getPrincipal())) {
+            return "redirect:/";
+        }
         model.addAttribute("emailPendiente", session.getAttribute("emailPendiente"));
         model.addAttribute("usuarioPendiente", session.getAttribute("usuarioPendiente"));
+        model.addAttribute("googleConfigured", googleConfigured);
+        model.addAttribute("githubConfigured", githubConfigured);
         return "verificacion/form";
     }
 
@@ -116,5 +133,10 @@ public class VerificacionController {
         }
 
         return "redirect:/verificacion";
+    }
+
+    private static boolean isConfigured(String clientId, String clientSecret) {
+        return clientId != null && !clientId.isBlank()
+                && clientSecret != null && !clientSecret.isBlank();
     }
 }

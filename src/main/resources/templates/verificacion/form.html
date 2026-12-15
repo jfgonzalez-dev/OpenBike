@@ -1,67 +1,79 @@
 <!DOCTYPE html>
 <html lang="es" xmlns:th="http://www.thymeleaf.org">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Verificar cuenta | OpenBike</title>
-    <style>
-        :root { color-scheme: light; font-family: Inter, Arial, sans-serif; }
-        body { margin: 0; min-height: 100vh; display: grid; place-items: center;
-               background: linear-gradient(135deg, #effcf3, #dff3ff); color: #17324d; }
-        .card { width: min(420px, calc(100% - 32px)); box-sizing: border-box;
-                background: white; border-radius: 18px; padding: 28px;
-                box-shadow: 0 18px 50px rgba(23, 50, 77, .14); }
-        h1 { margin: 0 0 8px; }
-        p { color: #5d7186; }
-        label { display: block; margin-top: 16px; font-weight: 700; }
-        input { width: 100%; box-sizing: border-box; margin-top: 7px; padding: 12px;
-                border: 1px solid #bfd0df; border-radius: 9px; font-size: 16px; }
-        input:focus { outline: 3px solid #b9e6ca; border-color: #42a56b; }
-        button { width: 100%; margin-top: 18px; border: 0; border-radius: 9px;
-                 background: #20965a; color: white; padding: 12px; font-size: 16px;
-                 font-weight: 700; cursor: pointer; }
-        button:hover { background: #187748; }
-        .alert { padding: 11px 13px; border-radius: 8px; margin: 14px 0; }
-        .error { background: #fff0f0; color: #9b1c1c; }
-        .success { background: #ebf8ef; color: #17643a; }
-        .code { letter-spacing: .35em; text-align: center; font-size: 24px; }
-        a { color: #187748; }
-    </style>
-</head>
-<body>
-<main class="card">
-    <h1>Crear una cuenta</h1>
+<head th:replace="~{fragments/layout :: head('Registrarse')}"></head>
+<body class="bg-light">
 
-    <div th:if="${error}" class="alert error" th:text="${error}"></div>
-    <div th:if="${mensaje}" class="alert success" th:text="${mensaje}"></div>
+<main class="container py-4 py-md-5">
+    <div class="row justify-content-center">
+        <div class="col-md-8 col-lg-5">
+            <div class="card border-0 shadow-sm">
+                <div class="card-body p-4 p-md-5">
+                    <div class="d-flex justify-content-between align-items-center mb-3">
+                        <a class="text-decoration-none text-muted small" th:href="@{/}">← Volver al inicio</a>
+                        <a class="small text-decoration-none" th:href="@{/login}">¿Ya tienes cuenta? Iniciar sesión</a>
+                    </div>
 
-    <section th:if="${emailPendiente == null}">
-        <p>Regístrate con tu nombre de usuario y correo. Te enviaremos un código de 6 dígitos.</p>
-        <form th:action="@{/verificacion/iniciar}" method="post">
-            <label for="usuario">Nombre de usuario</label>
-            <input id="usuario" name="usuario" required autocomplete="username">
+                    <h1 class="h3 fw-bold mb-1">Registrarse</h1>
+                    <p class="text-muted mb-4">Crea tu cuenta sin contraseña verificando tu correo con un código de 6 dígitos.</p>
 
-            <label for="email">Correo electrónico</label>
-            <input id="email" name="email" type="email" required autocomplete="email">
+                    <div th:if="${error}" class="alert alert-danger" role="alert" th:text="${error}"></div>
+                    <div th:if="${mensaje}" class="alert alert-success" role="alert" th:text="${mensaje}"></div>
 
-            <button type="submit">Enviar código</button>
-        </form>
-    </section>
+                    <section th:if="${emailPendiente == null}">
+                        <p class="text-muted mb-4">Crea tu cuenta sin contraseña verificando tu correo con un código de 6 dígitos o usando tu proveedor OAuth.</p>
+                        <form th:action="@{/verificacion/iniciar}" method="post">
+                            <div class="mb-3">
+                                <label for="usuario" class="form-label fw-semibold">Nombre de usuario</label>
+                                <input id="usuario" name="usuario" type="text" class="form-control"
+                                    required autocomplete="username">
+                            </div>
 
-    <section th:if="${emailPendiente != null}">
-        <p>
-            Introduce el código enviado a
-            <strong th:text="${emailPendiente}">correo@ejemplo.com</strong>
-        </p>
-        <form th:action="@{/verificacion/completar}" method="post">
-            <label for="codigo">Código de 6 dígitos</label>
-            <input class="code" id="codigo" name="codigo" inputmode="numeric"
-                   pattern="[0-9]{6}" maxlength="6" required>
-            <button type="submit">Verificar</button>
-        </form>
-    </section>
+                            <div class="mb-3">
+                                <label for="email" class="form-label fw-semibold">Correo electrónico</label>
+                                <input id="email" name="email" type="email" class="form-control"
+                                    required autocomplete="email">
+                            </div>
 
-    <p><a th:href="@{/}">Volver al inicio</a></p>
+                            <button type="submit" class="btn btn-primary w-100">Enviar código</button>
+                        </form>
+
+                        <div th:if="${googleConfigured or githubConfigured}">
+                            <hr class="my-4">
+                            <div class="d-grid gap-2">
+                                <a th:if="${googleConfigured}" class="btn btn-outline-dark"
+                                th:href="@{/oauth2/authorization/google}">
+                                    Registrarse con Google
+                                </a>
+                                <a th:if="${githubConfigured}" class="btn btn-dark"
+                                th:href="@{/oauth2/authorization/github}">
+                                    Registrarse con GitHub
+                                </a>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section th:if="${emailPendiente != null}">
+                        <p class="text-muted mb-3">
+                            Introduce el código enviado a
+                            <strong class="text-dark" th:text="${emailPendiente}">correo@ejemplo.com</strong>
+                        </p>
+                        <form th:action="@{/verificacion/completar}" method="post">
+                            <div class="mb-3">
+                                <label for="codigo" class="form-label fw-semibold">Código de 6 dígitos</label>
+                                <input id="codigo" name="codigo" type="text" inputmode="numeric"
+                                       pattern="[0-9]{6}" maxlength="6" required
+                                       class="form-control form-control-lg text-center fw-bold"
+                                       style="letter-spacing: .35em;" placeholder="000000">
+                            </div>
+                            <button type="submit" class="btn btn-primary w-100">Verificar y crear cuenta</button>
+                        </form>
+                    </section>
+                </div>
+            </div>
+        </div>
+    </div>
 </main>
+
+<div th:replace="~{fragments/layout :: scripts}"></div>
 </body>
 </html>
