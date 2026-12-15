@@ -153,12 +153,24 @@ public class DataSeeder {
         }
 
         private void seedLocalizaciones(Faker faker, Etapa etapa, ThreadLocalRandom random) {
-            int checkpoints = random.nextInt(2, 5);
+            int checkpoints = random.nextInt(3, 6);
+
+            // Start near Spain/Iberian peninsula and step sequentially to form a clean stage route
+            double lat = random.nextDouble(36.3, 42.5);
+            double lon = random.nextDouble(-6.5, 2.5);
+
             for (int i = 0; i < checkpoints; i++) {
                 Localizacion loc = new Localizacion();
                 loc.setNombre(faker.address().streetAddress());
+                loc.setOrden(i + 1);
+                loc.setLatitud(Math.round(lat * 100_000.0) / 100_000.0);
+                loc.setLongitud(Math.round(lon * 100_000.0) / 100_000.0);
+
                 etapa.addLocalizacion(loc);
                 localizacionRepository.save(loc);
+
+                lat += random.nextDouble(0.03, 0.12);
+                lon += random.nextDouble(-0.08, 0.12);
             }
         }
 

@@ -1,23 +1,94 @@
 <!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>OpenBike</title>
-</head>
-<body>
-    <h1>OpenBike</h1>
-    <nav>
-        <a href="/verificacion">Registrarse y verificar correo</a>
-    </nav>
-    <br>
-    <a href="./clasificaciones">Clasificacion</a>
-    <a href="./competiciones">Competicion</a>
-    <a href="./corredores">Corredor</a>
-    <a href="./equipos">Equipo</a>
-    <a href="./etapas">Etapa</a>
-    <a href="./localizaciones">Localizacion</a>
-    <a href="./usuarios">Usuario</a>
-    <a href="./seguimientos">Seguimiento</a>
+<html xmlns:th="http://www.thymeleaf.org" lang="es">
+<head th:replace="~{fragments/layout :: head('Inicio')}"></head>
+<body class="bg-light">
+<nav th:replace="~{fragments/layout :: navbar('home')}"></nav>
+
+<main class="container pb-5">
+    <div class="p-4 p-md-5 mb-4 bg-white rounded-3 shadow-sm border">
+        <div class="row align-items-center g-3">
+            <div class="col-lg-8">
+                <h1 class="display-6 fw-bold mb-2">OpenBike</h1>
+                <p class="text-muted mb-0">
+                    Gestión de competiciones ciclistas, etapas, equipos, corredores, clasificaciones, meteorología y administración.
+                </p>
+            </div>
+            <div class="col-lg-4 text-lg-end">
+                <a href="/verificacion" class="btn btn-primary me-2">Registrarse / Verificar</a>
+                <a href="/admin" class="btn btn-outline-dark">Panel Admin</a>
+            </div>
+        </div>
+    </div>
+
+    <h2 class="h5 fw-bold mb-3">Módulos y entidades</h2>
+    <div class="row g-3">
+        <div class="col-sm-6 col-md-4 col-lg-3">
+            <a href="/competiciones" class="card h-100 text-decoration-none shadow-sm border-0">
+                <div class="card-body">
+                    <div class="fw-bold text-dark">Competiciones</div>
+                    <div class="small text-muted">Vueltas y torneos</div>
+                </div>
+            </a>
+        </div>
+        <div class="col-sm-6 col-md-4 col-lg-3">
+            <a href="/etapas" class="card h-100 text-decoration-none shadow-sm border-0">
+                <div class="card-body">
+                    <div class="fw-bold text-dark">Etapas</div>
+                    <div class="small text-muted">Recorridos por competición</div>
+                </div>
+            </a>
+        </div>
+        <div class="col-sm-6 col-md-4 col-lg-3">
+            <a href="/equipos" class="card h-100 text-decoration-none shadow-sm border-0">
+                <div class="card-body">
+                    <div class="fw-bold text-dark">Equipos</div>
+                    <div class="small text-muted">Plantillas y escuadras</div>
+                </div>
+            </a>
+        </div>
+        <div class="col-sm-6 col-md-4 col-lg-3">
+            <a href="/corredores" class="card h-100 text-decoration-none shadow-sm border-0">
+                <div class="card-body">
+                    <div class="fw-bold text-dark">Corredores</div>
+                    <div class="small text-muted">Ciclistas registrados</div>
+                </div>
+            </a>
+        </div>
+        <div class="col-sm-6 col-md-4 col-lg-3">
+            <a href="/clasificaciones" class="card h-100 text-decoration-none shadow-sm border-0">
+                <div class="card-body">
+                    <div class="fw-bold text-dark">Clasificaciones</div>
+                    <div class="small text-muted">Posiciones y resultados</div>
+                </div>
+            </a>
+        </div>
+        <div class="col-sm-6 col-md-4 col-lg-3">
+            <a href="/localizaciones" class="card h-100 text-decoration-none shadow-sm border-0">
+                <div class="card-body">
+                    <div class="fw-bold text-dark">Localizaciones</div>
+                    <div class="small text-muted">Puntos de control y pasos</div>
+                </div>
+            </a>
+        </div>
+        <div class="col-sm-6 col-md-4 col-lg-3">
+            <a href="/usuarios" class="card h-100 text-decoration-none shadow-sm border-0">
+                <div class="card-body">
+                    <div class="fw-bold text-dark">Usuarios</div>
+                    <div class="small text-muted">Cuentas y roles</div>
+                </div>
+            </a>
+        </div>
+        <div class="col-sm-6 col-md-4 col-lg-3">
+            <a href="/seguimientos" class="card h-100 text-decoration-none shadow-sm border-0">
+                <div class="card-body">
+                    <div class="fw-bold text-dark">Seguimientos</div>
+                    <div class="small text-muted">Elementos seguidos</div>
+                </div>
+            </a>
+        </div>
+    </div>
+</main>
+
+<div th:replace="~{fragments/layout :: scripts}"></div>
 </body>
 </html>

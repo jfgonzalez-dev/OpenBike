@@ -1,51 +1,66 @@
 <!DOCTYPE html>
-<html lang="es">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Clasificaciones</title>
-    <style>
-        body { font-family: sans-serif; margin: 2rem; }
-        .exportar { display: flex; gap: 0.75rem; align-items: end; margin-bottom: 1.5rem; }
-        .exportar div { display: flex; flex-direction: column; gap: 0.35rem; }
-        select, button { padding: 0.55rem 0.75rem; }
-        table { border-collapse: collapse; }
-        th, td { border: 1px solid #ccc; padding: 0.45rem 0.75rem; text-align: left; }
-    </style>
-</head>
-<body>
-    <h1>Clasificaciones</h1>
+<html xmlns:th="http://www.thymeleaf.org" lang="es">
+<head th:replace="~{fragments/layout :: head('Clasificaciones')}"></head>
+<body class="bg-light">
+<nav th:replace="~{fragments/layout :: navbar('home')}"></nav>
 
-    <form class="exportar" action="/clasificaciones/exportar" method="get">
+<main class="container pb-5">
+    <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
         <div>
-            <label for="etapaId">Clasificación a exportar</label>
-            <select id="etapaId" name="etapaId">
-                <option value="">Clasificación global</option>
-                <option th:each="etapa : ${etapas}"
-                        th:value="${etapa.id}"
-                        th:text="${etapa.nombre}"></option>
-            </select>
+            <h1 class="h3 fw-bold mb-0">Clasificaciones</h1>
+            <small class="text-muted" th:text="'Total: ' + ${#lists.size(clasificaciones)}"></small>
         </div>
-        <button type="submit">Exportar CSV</button>
-    </form>
+        <a href="/" class="btn btn-outline-secondary btn-sm">Volver al inicio</a>
+    </div>
 
-    <table>
-        <thead>
-            <tr>
-                <th>ID</th>
-                <th>Etapa</th>
-                <th>Corredor</th>
-                <th>Posición</th>
-            </tr>
-        </thead>
-        <tbody>
-            <tr th:each="c : ${clasificaciones}">
-                <td th:text="${c.id}"></td>
-                <td th:text="${c.etapa != null ? c.etapa.nombre : ''}"></td>
-                <td th:text="${c.corredor != null ? c.corredor.nombre : ''}"></td>
-                <td th:text="${c.posicion}"></td>
-            </tr>
-        </tbody>
-    </table>
+    <div class="card shadow-sm border-0 mb-3">
+        <div class="card-body">
+            <form class="row g-2 align-items-end" action="/clasificaciones/exportar" method="get">
+                <div class="col-sm-8 col-md-6">
+                    <label for="etapaId" class="form-label mb-1">Clasificación a exportar</label>
+                    <select id="etapaId" name="etapaId" class="form-select">
+                        <option value="">Clasificación global</option>
+                        <option th:each="etapa : ${etapas}"
+                                th:value="${etapa.id}"
+                                th:text="${etapa.nombre}"></option>
+                    </select>
+                </div>
+                <div class="col-auto">
+                    <button type="submit" class="btn btn-primary">Exportar CSV</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div class="card shadow-sm border-0">
+        <div class="card-body p-0">
+            <div class="table-responsive">
+                <table class="table table-hover table-striped align-middle mb-0">
+                    <thead class="table-light">
+                    <tr>
+                        <th scope="col" style="width: 80px;">ID</th>
+                        <th scope="col">Etapa</th>
+                        <th scope="col">Corredor</th>
+                        <th scope="col" style="width: 110px;">Posición</th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    <tr th:each="c : ${clasificaciones}">
+                        <td class="text-muted" th:text="${c.id}"></td>
+                        <td th:text="${c.etapa != null ? c.etapa.nombre : '—'}"></td>
+                        <td th:text="${c.corredor != null ? c.corredor.nombre : '—'}"></td>
+                        <td><span class="badge bg-dark" th:text="${c.posicion}"></span></td>
+                    </tr>
+                    <tr th:if="${#lists.isEmpty(clasificaciones)}">
+                        <td colspan="4" class="text-center text-muted py-4">No hay clasificaciones registradas.</td>
+                    </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</main>
+
+<div th:replace="~{fragments/layout :: scripts}"></div>
 </body>
 </html>
