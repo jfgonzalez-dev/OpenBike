@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -12,6 +12,7 @@
                 <th>id</th>
                 <th>nombre</th>
                 <th>competicion_id</th>
+                <th>mapa</th>
             </tr>
         </thead>
         <tbody>
@@ -19,6 +20,7 @@
                 <td th:text="${e.id}"></td>
                 <td th:text="${e.nombre}"></td>
                 <td th:text="${e.competicion.id}"></td>
+                <td><a th:href="@{/etapas/{id}(id=${e.id})}">Ver mapa</a></td>
             </tr>            
         </tbody>
     </table>

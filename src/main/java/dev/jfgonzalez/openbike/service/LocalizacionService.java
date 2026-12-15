@@ -4,6 +4,7 @@ import java.util.List;
 
 import org.springframework.stereotype.Service;
 
+import dev.jfgonzalez.openbike.dto.LocalizacionDto;
 import dev.jfgonzalez.openbike.model.Localizacion;
 import dev.jfgonzalez.openbike.repository.LocalizacionRepository;
 
@@ -18,5 +19,12 @@ public class LocalizacionService {
 
     public List<Localizacion> getAll() {
         return localizacionRepository.findAll();
+    }
+
+    public List<LocalizacionDto> getByEtapa(Long etapaId) {
+        return localizacionRepository.findByEtapa_IdOrderByOrdenAsc(etapaId)
+                .stream()
+                .map(LocalizacionDto::from)
+                .toList();
     }
 }
