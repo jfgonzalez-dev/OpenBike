@@ -45,8 +45,8 @@ feat: implementar servicio de mapas
 ## Branching
 La estrategia de ramas será sencilla. Habrá una rama main con el proyecto funcionando y ramas con las feature o características que se estén desarrollando en el momento. A continuación describo un escenario de ejemplo:
 
-> [!NOTE] Escenario
-> **Queremos implementar la API de Open-Meteo en su respectivo servicio.**
+> [!NOTE]
+> **Escenario:** Queremos implementar la API de Open-Meteo en su respectivo servicio.
 
 #### 1. Creo una rama nueva llamada: `feature/weather-service`:
 ```bash
