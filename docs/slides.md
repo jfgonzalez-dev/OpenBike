@@ -132,13 +132,11 @@ Ciclo estándar de una petición en OpenBike (ej. consulta o registro de datos):
 
 ## 5. Justificación Técnica
 
-### ¿Por qué este stack?
-
-- **Monolito Spring Boot + Thymeleaf:** Ideal para un equipo de 4 personas con plazo ajustado; evita duplicar lógica y gestionar CORS entre un front y back separados.
+- **Monolito Spring Boot + Thymeleaf:** Ideal para un equipo de 4 personas con plazo ajustado; evita duplicar lógica.
 - **Bootstrap 5 + Fragments:** Permitió unificar 13 vistas rápidamente manteniendo un diseño coherente (`fragments/layout.html`).
 - **`spring-dotenv` + `.env.example`:** Simplificó compartir claves de **OpenWeather**, **Mailgun** y **MySQL** sin exponer secretos en `application.properties`.
 
-> *Trade-off asumido:* El acoplamiento SSR (Thymeleaf) agilizó la entrega inicial frente a una SPA, dejando la puerta abierta a exponer más endpoints REST.
+> El acoplamiento SSR (Thymeleaf) agilizó la entrega inicial frente a una SPA, dejando la puerta abierta a exponer más endpoints REST.
 
 ---
 
@@ -163,20 +161,17 @@ Retos reales detectados durante el desarrollo (reflejados en el historial de Git
 | **Bugs y tests** | Inyección por constructor en `TiempoService`, control de `null` e inicialización de listas | `TiempoServiceTest` pasando y modelo robusto |
 | **Trabajo en equipo** | Flujo con ramas `feature/*`, *Pull Requests* (6 PRs) y `fragments` con Bootstrap 5 | UI unificada y merges ordenados |
 
-### Lección aprendida
-- Inyectar dependencias por constructor y definir datos semilla reproducibles (`seed.sql`) desde el inicio ahorra horas de depuración en equipo.
-
 ---
 
 ## 8. Posibles Mejoras Futuras
 
-### Corto plazo (Seguridad y Calidad)
-- **Spring Security:** Protección real de rutas por `UsuarioRolEnum`, cifrado de contraseñas y control de acceso al panel admin.
+### Corto plazo
+- **Listas de seguimiento en dashboard:** Implementar una vista con las listas de seguimiento en el dashboard de un usuario para poder compartir con otros usuarios los equipos, corredores o competiciones que te interesan.
 - **Testing y CI:** Ampliar cobertura (actualmente `TiempoServiceTest`) y automatizar builds con **GitHub Actions**.
 
-### Medio / Largo plazo (Infraestructura y Producto)
+### Medio / Largo plazo
 - **Migraciones y Contenedores:** Añadir **Flyway/Liquibase** y **Docker Compose** (App + MySQL) para despliegue en un comando.
-- **Tiempo real:** Evolucionar `LocalizacionApiController` con **WebSockets / SSE** para seguimiento en vivo de corredores.
+- **Tiempo real:** Evolucionar `LocalizacionApiController` para seguimiento en vivo de corredores.
 
 ---
 
